@@ -501,15 +501,13 @@
         <div class="v">Пн–Сб, 9:00–19:00</div>
       </div>
     </div>
-    <form class="form reveal" id="leadForm" name="lead" method="POST" data-netlify="true" netlify-honeypot="company">
-      <input type="hidden" name="form-name" value="lead">
-      <input type="text" name="company" style="position:absolute;left:-9999px;" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <input type="text" name="Имя" placeholder="Как к вам обращаться" required>
-      <input type="tel" name="Телефон" placeholder="+996 ___ __ __ __" required>
-      <textarea rows="3" name="Задача" placeholder="Что нужно сделать (адрес, площадь, вид работ)"></textarea>
+    <form class="form reveal" id="leadForm">
+      <input type="text" id="fName" placeholder="Как к вам обращаться" required>
+      <input type="tel" id="fPhone" placeholder="+996 ___ __ __ __" required>
+      <textarea rows="3" id="fTask" placeholder="Что нужно сделать (адрес, площадь, вид работ)"></textarea>
       <div class="form-note">Нажимая кнопку, соглашаетесь на обработку данных для расчёта сметы.</div>
-      <button type="submit" class="btn" style="align-self:flex-start;margin-top:6px;">Отправить заявку</button>
-      <div class="form-success mono" id="formSuccess">Заявка принята — перезвоним в течение рабочего дня.</div>
+      <button type="submit" class="btn" style="align-self:flex-start;margin-top:6px;">Отправить заявку в WhatsApp</button>
+      <div class="form-success mono" id="formSuccess">Открываем WhatsApp с вашей заявкой…</div>
     </form>
   </div>
 </section>
@@ -538,23 +536,18 @@
   }, {threshold:0.15});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
-  // отправка формы в Netlify Forms (работает после деплоя на Netlify, без бэкенда)
+  // отправка формы прямо в WhatsApp бригады — без сервера, работает на статическом хостинге
   const form = document.getElementById('leadForm');
   const success = document.getElementById('formSuccess');
-  const encode = (data) => Object.keys(data).map(k => encodeURIComponent(k) + "=" + encodeURIComponent(data[k])).join("&");
   form.addEventListener('submit', (e)=>{
     e.preventDefault();
-    const data = Object.fromEntries(new FormData(form).entries());
-    fetch("/", {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: encode(data)
-    })
-    .then(() => {
-      success.style.display = 'block';
-      form.querySelectorAll('input:not([type=hidden]),textarea').forEach(i=>i.value='');
-    })
-    .catch(() => { success.textContent = "Не отправилось — напишите нам в WhatsApp."; success.style.display = 'block'; });
+    const name = document.getElementById('fName').value.trim();
+    const phone = document.getElementById('fPhone').value.trim();
+    const task = document.getElementById('fTask').value.trim();
+    const text = `Здравствуйте! Заявка с сайта УСТО.\nИмя: ${name}\nТелефон: ${phone}\nЗадача: ${task || 'не указана'}`;
+    success.style.display = 'block';
+    window.open('https://wa.me/996700123456?text=' + encodeURIComponent(text), '_blank');
+    form.reset();
   });
 </script>
 
