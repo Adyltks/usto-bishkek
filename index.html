@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>УСТО — бригада мастеров по ремонту в Бишкеке</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;500;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1E1B17;
+    --ink-2:#28241F;
+    --plaster:#F1E9DA;
+    --plaster-2:#E7DBC3;
+    --orange:#E15A22;
+    --orange-dark:#B8431A;
+    --concrete:#948C7C;
+    --white:#FBF8F2;
+    --line: rgba(251,248,242,0.16);
+    --line-dark: rgba(30,27,23,0.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--plaster);
+    color:var(--ink);
+    font-family:'Manrope',sans-serif;
+    font-weight:500;
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  img{display:block;max-width:100%;}
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
+  h1,h2,h3{font-family:'Bebas Neue',sans-serif;font-weight:400;letter-spacing:0.01em;line-height:0.95;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--orange);
+    display:flex;align-items:center;gap:10px;
+    margin-bottom:14px;
+  }
+  .eyebrow::before{content:"";width:22px;height:2px;background:var(--orange);}
+
+  /* ---------- dimension-line signature motif ---------- */
+  .dim{
+    display:flex;align-items:center;gap:10px;
+    width:100%;
+  }
+  .dim-track{
+    flex:1;height:9px;position:relative;
+  }
+  .dim-track::before{
+    content:"";position:absolute;left:0;right:0;top:4px;height:1px;
+    background: repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 12px);
+    opacity:0.5;
+  }
+  .dim-track::after{
+    content:"";position:absolute;left:0;top:0;width:1px;height:9px;background:currentColor;opacity:0.5;
+    box-shadow: calc(100% - 1px) 0 0 0 currentColor;
+  }
+  .dim-label{font-family:'JetBrains Mono',monospace;font-size:12px;opacity:0.7;white-space:nowrap;}
+
+  /* ---------- header ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(241,233,218,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line-dark);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:76px;}
+  .logo{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:0.06em;display:flex;align-items:center;gap:10px;}
+  .logo .dot{width:8px;height:8px;background:var(--orange);border-radius:1px;transform:rotate(45deg);}
+  .nav-links{display:flex;gap:32px;font-size:14.5px;font-weight:600;}
+  .nav-links a{position:relative;padding:4px 0;}
+  .nav-links a::after{content:"";position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--orange);transition:width .25s;}
+  .nav-links a:hover::after{width:100%;}
+  .nav-right{display:flex;align-items:center;gap:20px;}
+  .phone-link{font-family:'JetBrains Mono',monospace;font-weight:600;font-size:14.5px;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--orange);color:var(--white);
+    font-weight:700;font-size:14px;
+    padding:13px 22px;border-radius:3px;border:none;cursor:pointer;
+    transition:background .2s, transform .2s;
+    font-family:'Manrope',sans-serif;
+  }
+  .btn:hover{background:var(--orange-dark);transform:translateY(-1px);}
+  .btn-outline{
+    background:transparent;border:1.5px solid var(--ink);color:var(--ink);
+  }
+  .btn-outline:hover{background:var(--ink);color:var(--white);}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;}
+  .burger span{width:24px;height:2px;background:var(--ink);}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;min-height:100svh;display:flex;align-items:flex-end;
+    background:var(--ink);color:var(--white);
+    padding-top:76px;
+    overflow:hidden;
+  }
+  .hero-bg{
+    position:absolute;inset:0;
+    background-image:linear-gradient(180deg, rgba(30,27,23,0.35) 0%, rgba(30,27,23,0.55) 55%, rgba(30,27,23,0.96) 100%), url('https://commons.wikimedia.org/wiki/Special:FilePath/Construction_Worker_on_Rooftop_-_Samarkand_-_Uzbekistan_-_01_(7480335038).jpg?width=1800');
+    background-size:cover;background-position:center 30%;
+  }
+  .hero-inner{position:relative;z-index:2;padding-bottom:64px;width:100%;}
+  .hero-tag{
+    font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:0.1em;
+    text-transform:uppercase;color:var(--plaster-2);opacity:0.85;margin-bottom:18px;
+  }
+  .hero h1{
+    font-size:clamp(48px, 8.6vw, 118px);
+    max-width:14ch;
+  }
+  .hero h1 em{font-style:normal;color:var(--orange);}
+  .hero-sub{
+    max-width:520px;font-size:17px;color:var(--plaster-2);margin:26px 0 36px;font-weight:500;
+  }
+  .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:56px;}
+  .hero-stats{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:28px;
+    border-top:1px solid var(--line);padding-top:24px;color:var(--plaster);
+  }
+  .stat-num{font-family:'Bebas Neue',sans-serif;font-size:44px;color:var(--white);}
+  .stat-label{font-size:12.5px;color:var(--concrete);margin-top:2px;}
+
+  /* ---------- section basics ---------- */
+  section{padding:110px 0;position:relative;}
+  .section-dark{background:var(--ink);color:var(--white);}
+  .section-head{max-width:640px;margin-bottom:56px;}
+  .section-head h2{font-size:clamp(34px,5vw,58px);}
+  .section-head p{color:var(--concrete);margin-top:14px;font-size:16px;}
+  .section-dark .section-head p{color:#B7AF9E;}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  /* ---------- about ---------- */
+  .about-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:64px;align-items:center;}
+  .about-photo{position:relative;}
+  .about-photo img{border-radius:4px;width:100%;height:460px;object-fit:cover;filter:grayscale(0.15) contrast(1.05);}
+  .about-photo .tag{
+    position:absolute;bottom:-18px;left:-18px;background:var(--orange);color:var(--white);
+    padding:14px 18px;font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:1.4;
+    max-width:190px;border-radius:3px;
+  }
+  .about-text p{color:#B7AF9E;margin-bottom:18px;font-size:16px;}
+  .about-text strong{color:var(--white);font-weight:700;}
+  .dim-row{display:flex;gap:0;margin-top:36px;border-top:1px solid var(--line);}
+  .dim-item{flex:1;padding:20px 18px 0 0;border-right:1px solid var(--line);}
+  .dim-item:last-child{border-right:none;}
+  .dim-item .n{font-family:'Bebas Neue',sans-serif;font-size:38px;color:var(--orange);}
+  .dim-item .l{font-size:12px;color:var(--concrete);margin-top:2px;}
+
+  /* ---------- services ---------- */
+  .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--line-dark);border:1px solid var(--line-dark);}
+  .service-card{
+    background:var(--plaster);padding:34px 28px;transition:background .25s;
+  }
+  .service-card:hover{background:var(--white);}
+  .service-icon{width:38px;height:38px;margin-bottom:22px;color:var(--orange);}
+  .service-card h3{font-family:'Manrope',sans-serif;font-weight:800;font-size:18px;letter-spacing:0;margin-bottom:10px;}
+  .service-card p{font-size:14.5px;color:#5B564C;margin-bottom:18px;}
+  .service-price{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--ink);border-top:1px dashed var(--concrete);padding-top:14px;}
+  .service-price b{color:var(--orange-dark);}
+
+  /* ---------- process ---------- */
+  .process-list{border-top:1px solid var(--line-dark);}
+  .process-item{
+    display:grid;grid-template-columns:90px 1fr 2fr;gap:28px;
+    padding:30px 0;border-bottom:1px solid var(--line-dark);align-items:start;
+  }
+  .process-num{font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--orange);padding-top:4px;}
+  .process-item h3{font-family:'Manrope',sans-serif;font-weight:800;font-size:19px;letter-spacing:0;}
+  .process-item p{color:#5B564C;font-size:15px;max-width:46ch;}
+
+  /* ---------- portfolio ---------- */
+  .portfolio-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+  .p-card{position:relative;overflow:hidden;border-radius:3px;aspect-ratio:3/4;}
+  .p-card img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;filter:grayscale(0.1) contrast(1.05);}
+  .p-card:hover img{transform:scale(1.06);}
+  .p-card .info{
+    position:absolute;left:0;right:0;bottom:0;padding:16px;
+    background:linear-gradient(0deg, rgba(30,27,23,0.92), transparent 80%);
+    color:var(--white);
+  }
+  .p-card .info .place{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--plaster-2);opacity:0.8;}
+  .p-card .info .title{font-family:'Bebas Neue',sans-serif;font-size:20px;margin-top:2px;}
+
+  /* ---------- reviews ---------- */
+  .reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line-dark);border:1px solid var(--line-dark);}
+  .review-card{background:var(--white);padding:32px 28px;display:flex;flex-direction:column;justify-content:space-between;min-height:230px;}
+  .review-card p{font-size:15.5px;color:#3A362F;}
+  .review-foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:24px;border-top:1px dashed var(--concrete);padding-top:14px;}
+  .review-foot .name{font-weight:700;font-size:14px;}
+  .review-foot .place{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--concrete);}
+
+  /* ---------- guarantee stamp ---------- */
+  .stamp-wrap{display:flex;align-items:center;justify-content:center;gap:60px;flex-wrap:wrap;}
+  .stamp{
+    width:168px;height:168px;border-radius:50%;
+    border:2.5px solid var(--orange);
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    transform:rotate(-9deg);color:var(--orange);flex-shrink:0;
+    position:relative;
+  }
+  .stamp::before{
+    content:"";position:absolute;inset:9px;border:1px solid var(--orange);border-radius:50%;opacity:0.55;
+  }
+  .stamp span{font-family:'Bebas Neue',sans-serif;font-size:15px;letter-spacing:0.05em;line-height:1.25;padding:0 14px;}
+  .stamp .big{font-size:34px;display:block;}
+  .guarantee-text{max-width:460px;}
+  .guarantee-text h2{font-size:clamp(30px,4.5vw,44px);margin-bottom:16px;}
+  .guarantee-text p{color:#5B564C;font-size:16px;}
+
+  /* ---------- contact ---------- */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;}
+  .contact-info .row{display:flex;gap:16px;padding:20px 0;border-top:1px solid var(--line);}
+  .contact-info .row:last-child{border-bottom:1px solid var(--line);}
+  .contact-info .k{width:120px;flex-shrink:0;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--concrete);text-transform:uppercase;letter-spacing:0.05em;padding-top:3px;}
+  .contact-info .v{font-size:17px;font-weight:600;}
+  .contact-info .v a:hover{color:var(--orange);}
+  .form{display:flex;flex-direction:column;gap:14px;}
+  .form input, .form textarea{
+    background:transparent;border:none;border-bottom:1px solid var(--line);
+    color:var(--white);padding:14px 4px;font-family:'Manrope',sans-serif;font-size:15px;
+    outline:none;transition:border-color .2s;
+  }
+  .form input::placeholder, .form textarea::placeholder{color:#8B8474;}
+  .form input:focus, .form textarea:focus{border-color:var(--orange);}
+  .form-note{font-size:12.5px;color:#8B8474;margin-top:-4px;}
+  .form-success{display:none;color:var(--orange);font-family:'JetBrains Mono',monospace;font-size:13px;margin-top:6px;}
+
+  footer{background:var(--ink);color:#8B8474;padding:30px 0;border-top:1px solid var(--line);}
+  .footer-row{display:flex;justify-content:space-between;align-items:center;font-size:13px;flex-wrap:wrap;gap:12px;}
+  .footer-row .logo{color:var(--white);font-size:20px;}
+
+  @media (max-width:960px){
+    .nav-links, .nav-right .phone-link{display:none;}
+    .burger{display:flex;}
+    .about-grid, .contact-grid{grid-template-columns:1fr;gap:40px;}
+    .services-grid{grid-template-columns:repeat(2,1fr);}
+    .portfolio-grid{grid-template-columns:repeat(2,1fr);}
+    .reviews-grid{grid-template-columns:1fr;}
+    .process-item{grid-template-columns:50px 1fr;}
+    .process-item p{grid-column:2;}
+    .hero-stats{grid-template-columns:1fr;gap:16px;}
+    .stamp-wrap{flex-direction:column;text-align:center;}
+    section{padding:72px 0;}
+  }
+  @media (max-width:560px){
+    .services-grid{grid-template-columns:1fr;}
+    .portfolio-grid{grid-template-columns:1fr;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .reveal{transition:none;opacity:1;transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo"><span class="dot"></span>УСТО</div>
+    <nav class="nav-links">
+      <a href="#services">Услуги</a>
+      <a href="#process">Как работаем</a>
+      <a href="#portfolio">Объекты</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+    <div class="nav-right">
+      <a class="phone-link" href="tel:+996700123456">+996 700 12‑34‑56</a>
+      <a class="btn" href="#contact">Оставить заявку</a>
+      <button class="burger" id="burger" aria-label="Меню"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="wrap hero-inner">
+    <div class="hero-tag">Бригада мастеров · Бишкек и пригород</div>
+    <h1>РЕМОНТ,<br>КОТОРЫЙ <em>СДАЁТСЯ</em><br>В СРОК</h1>
+    <p class="hero-sub">УСТО — семь мастеров одной бригады. Берём объект от замера до сдачи ключей, фиксируем смету и дату в договоре — без «доплат по ходу дела».</p>
+    <div class="hero-cta">
+      <a class="btn" href="#contact">Рассчитать смету</a>
+      <a class="btn btn-outline" style="border-color:var(--line);color:var(--white)" href="https://wa.me/996700123456" target="_blank" rel="noopener">Написать в WhatsApp</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">8 лет</div><div class="stat-label">бригада работает в Бишкеке</div></div>
+      <div><div class="stat-num">240+</div><div class="stat-label">квартир и домов сдано</div></div>
+      <div><div class="stat-num">24 мес</div><div class="stat-label">гарантия на все работы</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-dark" id="about">
+  <div class="wrap about-grid">
+    <div class="about-photo reveal">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bishkek_City%27s_business_center.jpg?width=1000" alt="Бишкек">
+      <div class="tag mono">г. Бишкек — работаем по всем районам и пригороду</div>
+    </div>
+    <div class="about-text reveal">
+      <div class="eyebrow">О бригаде</div>
+      <h2 style="font-size:clamp(30px,4vw,42px);margin-bottom:20px;">Не прораб с телефоном подрядчиков, а бригада, которая держит инструмент сама</h2>
+      <p>«Усто» — так в Кыргызстане называют мастера, который отвечает за свою работу головой, а не только словом. Мы взяли это слово в название, потому что так строим отношения с заказчиком: <strong>один мастер — одна зона ответственности</strong>, от штробы до розетки.</p>
+      <p>Электрик, сантехник, плиточник и штукатур — в бригаде не подрядчики со стороны, а постоянный состав, который работает вместе не первый год. Поэтому переделок и «это не мой участок» у нас не бывает.</p>
+      <div class="dim-row">
+        <div class="dim-item"><div class="n">7</div><div class="l">мастеров в бригаде</div></div>
+        <div class="dim-item"><div class="n">2мм</div><div class="l">допуск отклонения пола на 2 м</div></div>
+        <div class="dim-item"><div class="n">1</div><div class="l">бригада — от замера до сдачи</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Услуги</div>
+      <h2>Что делаем</h2>
+      <p>Берём объект целиком или закрываем один вид работ — договор и смета в обоих случаях фиксируют объём и сроки.</p>
+    </div>
+  </div>
+  <div class="wrap" style="padding:0 24px 0;">
+    <div class="services-grid reveal">
+      <div class="service-card">
+        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9h18M9 21V9"/></svg>
+        <h3>Ремонт под ключ</h3>
+        <p>От черновой до чистовой отделки. С материалами или на ваших — считаем оба варианта в смете.</p>
+        <div class="service-price">от <b>3 500 сом/м²</b></div>
+      </div>
+      <div class="service-card">
+        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20V10l8-6 8 6v10"/><path d="M9 20v-6h6v6"/></svg>
+        <h3>Косметический ремонт</h3>
+        <p>Обновить квартиру, не выезжая из неё: шпаклёвка, покраска, полы, плинтуса — за 7–14 дней.</p>
+        <div class="service-price">от <b>1 200 сом/м²</b></div>
+      </div>
+      <div class="service-card">
+        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14.5 3.5l6 6M2 22l4.5-1 10-10-3.5-3.5-10 10L2 22z"/></svg>
+        <h3>Демонтаж и вывоз</h3>
+        <p>Разбор старой отделки, стяжки, перегородок. Контейнер и вынос мусора — в стоимости.</p>
+        <div class="service-price">от <b>250 сом/м²</b></div>
+      </div>
+      <div class="service-card">
+        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+        <h3>Электрика и сантехника</h3>
+        <p>Разводка проводки и труб, счётчики, замена стояков, тёплый пол, установка приборов.</p>
+        <div class="service-price">от <b>900 сом/точка</b></div>
+      </div>
+      <div class="service-card">
+        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        <h3>Стяжка и плитка</h3>
+        <p>Лазерный уровень на каждом объекте. Укладка плитки, керамогранита, наливные полы.</p>
+        <div class="service-price">от <b>1 100 сом/м²</b></div>
+      </div>
+      <div class="service-card">
+        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 21c3-1 5-3 6-6l9-9-3-3-9 9c-3 1-5 3-6 6z"/></svg>
+        <h3>Малярные и штукатурные</h3>
+        <p>Выравнивание стен по маякам, декоративная штукатурка, покраска в 2–3 слоя.</p>
+        <div class="service-price">от <b>700 сом/м²</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-dark" id="process">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Как работаем</div>
+      <h2>Шесть шагов от замера до ключей</h2>
+      <p style="color:#B7AF9E;">Порядок один и тот же на каждом объекте — так проще проверять, на каком этапе находится ваш ремонт.</p>
+    </div>
+    <div class="process-list reveal">
+      <div class="process-item">
+        <div class="process-num mono">01 —</div>
+        <h3>Замер</h3>
+        <p>Выезжаем на объект, снимаем размеры, фиксируем состояние стен, пола и коммуникаций.</p>
+      </div>
+      <div class="process-item">
+        <div class="process-num mono">02 —</div>
+        <h3>Смета</h3>
+        <p>Считаем материалы и работу отдельными строками, закрепляем в договоре — без доплат «по ходу».</p>
+      </div>
+      <div class="process-item">
+        <div class="process-num mono">03 —</div>
+        <h3>Демонтаж</h3>
+        <p>Вывозим старую отделку, защищаем плёнкой соседние комнаты, подъезд и лифт.</p>
+      </div>
+      <div class="process-item">
+        <div class="process-num mono">04 —</div>
+        <h3>Черновые работы</h3>
+        <p>Электрика, сантехника, стяжка, штукатурка по маякам — то, что потом окажется под отделкой.</p>
+      </div>
+      <div class="process-item">
+        <div class="process-num mono">05 —</div>
+        <h3>Чистовая отделка</h3>
+        <p>Плитка, покраска, полы, установка сантехники, розеток и выключателей.</p>
+      </div>
+      <div class="process-item">
+        <div class="process-num mono">06 —</div>
+        <h3>Сдача</h3>
+        <p>Приёмка объекта по чек-листу вместе с заказчиком, гарантия фиксируется в акте.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="portfolio">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Объекты</div>
+      <h2>Что в работе сейчас</h2>
+      <p>Несколько объектов бригады этим летом — от косметики санузла до черновой в частном доме.</p>
+    </div>
+    <div class="portfolio-grid reveal">
+      <div class="p-card">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/A_construction_worker_plastering_a_house_01.jpg?width=700" alt="Штукатурка стен">
+        <div class="info"><div class="place mono">мкр Джал</div><div class="title">Двушка, 54 м²</div></div>
+      </div>
+      <div class="p-card">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Plasterer_at_work_on_a_wall_arp.jpg?width=700" alt="Отделка санузла">
+        <div class="info"><div class="place mono">Восток‑5</div><div class="title">Косметика санузла</div></div>
+      </div>
+      <div class="p-card">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/A_construction_worker_plastering_a_house_02.jpg?width=700" alt="Черновая отделка дома">
+        <div class="info"><div class="place mono">Аламедин</div><div class="title">Частный дом, черновая</div></div>
+      </div>
+      <div class="p-card">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/A_construction_worker_plastering_a_house_03.jpg?width=700" alt="Кухня-студия">
+        <div class="info"><div class="place mono">Верхний Джал</div><div class="title">Кухня‑студия</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Отзывы</div>
+      <h2>Что говорят заказчики</h2>
+    </div>
+    <div class="reviews-grid reveal">
+      <div class="review-card">
+        <p>«Ремонт квартиры сделали за 18 дней — ровно как в смете. Ни одного доп. счёта за время работ».</p>
+        <div class="review-foot"><div class="name">Айгуль Т.</div><div class="place mono">мкр Джал</div></div>
+      </div>
+      <div class="review-card">
+        <p>«Приходили каждый день, убирали за собой. Стяжку заливали под лазерный уровень — я сам проверял, отклонений нет».</p>
+        <div class="review-foot"><div class="name">Максим В.</div><div class="place mono">Восток‑5</div></div>
+      </div>
+      <div class="review-card">
+        <p>«Сначала не верил в сроки на смете. Сдали дом на два дня раньше и без сюрпризов по деньгам».</p>
+        <div class="review-foot"><div class="name">Нурлан С.</div><div class="place mono">Аламедин</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap stamp-wrap reveal">
+    <div class="stamp">
+      <span><span class="big">24</span>МЕСЯЦА<br>ГАРАНТИИ</span>
+    </div>
+    <div class="guarantee-text">
+      <h2>Гарантия — в акте, а не на словах</h2>
+      <p>После сдачи объекта подписываем акт с перечнем выполненных работ и сроком гарантии — 24 месяца на все виды работ бригады. Если что-то проявится после сдачи, устраняем за свой счёт.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section-dark" id="contact">
+  <div class="wrap contact-grid">
+    <div class="contact-info reveal">
+      <div class="eyebrow">Контакты</div>
+      <h2 style="font-size:clamp(30px,4vw,44px);margin-bottom:10px;">Обсудим ваш объект</h2>
+      <p style="color:#B7AF9E;margin-bottom:10px;">Оставьте заявку — приедем на замер и посчитаем смету за 1–2 дня.</p>
+      <div class="row">
+        <div class="k">Телефон</div>
+        <div class="v"><a href="tel:+996700123456">+996 700 12‑34‑56</a></div>
+      </div>
+      <div class="row">
+        <div class="k">Мессенджеры</div>
+        <div class="v"><a href="https://wa.me/996700123456" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://t.me/usto_bishkek" target="_blank" rel="noopener">Telegram</a></div>
+      </div>
+      <div class="row">
+        <div class="k">Район работы</div>
+        <div class="v">Бишкек и пригород</div>
+      </div>
+      <div class="row">
+        <div class="k">Часы работы</div>
+        <div class="v">Пн–Сб, 9:00–19:00</div>
+      </div>
+    </div>
+    <form class="form reveal" id="leadForm" name="lead" method="POST" data-netlify="true" netlify-honeypot="company">
+      <input type="hidden" name="form-name" value="lead">
+      <input type="text" name="company" style="position:absolute;left:-9999px;" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="text" name="Имя" placeholder="Как к вам обращаться" required>
+      <input type="tel" name="Телефон" placeholder="+996 ___ __ __ __" required>
+      <textarea rows="3" name="Задача" placeholder="Что нужно сделать (адрес, площадь, вид работ)"></textarea>
+      <div class="form-note">Нажимая кнопку, соглашаетесь на обработку данных для расчёта сметы.</div>
+      <button type="submit" class="btn" style="align-self:flex-start;margin-top:6px;">Отправить заявку</button>
+      <div class="form-success mono" id="formSuccess">Заявка принята — перезвоним в течение рабочего дня.</div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-row">
+    <div class="logo" style="font-family:'Bebas Neue',sans-serif;">УСТО</div>
+    <div>© 2026 УСТО — бригада мастеров по ремонту, Бишкек</div>
+    <div class="mono">учебный проект</div>
+  </div>
+</footer>
+
+<script>
+  // mobile menu (simple toggle of nav links visibility via inline behaviour)
+  const burger = document.getElementById('burger');
+  const navLinks = document.querySelector('.nav-links');
+  burger.addEventListener('click', () => {
+    const open = navLinks.style.display === 'flex';
+    navLinks.style.display = open ? 'none' : 'flex';
+    navLinks.style.cssText += open ? '' : 'position:absolute;top:76px;left:0;right:0;background:var(--plaster);flex-direction:column;padding:20px 24px;gap:18px;border-bottom:1px solid var(--line-dark);';
+  });
+
+  // scroll reveal
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:0.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // отправка формы в Netlify Forms (работает после деплоя на Netlify, без бэкенда)
+  const form = document.getElementById('leadForm');
+  const success = document.getElementById('formSuccess');
+  const encode = (data) => Object.keys(data).map(k => encodeURIComponent(k) + "=" + encodeURIComponent(data[k])).join("&");
+  form.addEventListener('submit', (e)=>{
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(form).entries());
+    fetch("/", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: encode(data)
+    })
+    .then(() => {
+      success.style.display = 'block';
+      form.querySelectorAll('input:not([type=hidden]),textarea').forEach(i=>i.value='');
+    })
+    .catch(() => { success.textContent = "Не отправилось — напишите нам в WhatsApp."; success.style.display = 'block'; });
+  });
+</script>
+
+</body>
+</html>
